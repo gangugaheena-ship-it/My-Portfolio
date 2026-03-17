@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gaheena | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <div class="logo">Portfolio Project</div>
+    <ul>
+        <li class="active-nav" onclick="showSection('home', this)">Home</li>
+        <li onclick="showSection('about', this)">About</li>
+        <li onclick="showSection('skills', this); animateSkills()">Skills</li>
+        <li onclick="showSection('projects', this)">Projects</li>
+        <li onclick="showSection('contact', this)">Contact</li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="section active">
+    <div class="home-container">
+        <div class="left">
+            <img src="mypicture.jpeg" alt="My Photo">
+        </div>
+        <div class="right">
+            <h1>Welcome 👋</h1>
+            <p id="typing"></p>
+            <p>Designing. Developing. Delivering.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+        I'm a Computer Science student passionate about building
+        responsive websites and solving problems using Java and Data Structures.
+        I enjoy creating modern UI designs and interactive web experiences.
+    </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section">
+    <h2>Skills</h2>
+
+    <div class="skill">
+        <span>HTML</span>
+        <div class="bar"><div class="progress" data-width="90%"></div></div>
+    </div>
+
+    <div class="skill">
+        <span>CSS</span>
+        <div class="bar"><div class="progress" data-width="85%"></div></div>
+    </div>
+
+    <div class="skill">
+        <span>Java</span>
+        <div class="bar"><div class="progress" data-width="80%"></div></div>
+    </div>
+
+    <div class="skill">
+        <span>Javascript</span>
+        <div class="bar"><div class="progress" data-width="75%"></div></div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section">
+    <h2>Projects</h2>
+
+    <div class="project-card">
+        <h3>UrbanBeats Music Player</h3>
+        <p>Custom music player with modern dark UI and interactive controls.</p>
+        <a href="index.html">View Project</a>
+    </div>
+
+    <div class="project-card">
+        <h3>Sorting Visualizer</h3>
+        <p>Animated visualization of sorting algorithms like Bubble and Selection Sort.</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+    <h2>Contact</h2>
+    <p>Email: gangu.gaheena@klh.edu.in</p>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e1e2f, #121212);
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    background: rgba(0,0,0,0.7);
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 20px;
+    color: #00f7ff;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav ul li:hover {
+    color: #00f7ff;
+}
+
+.active-nav {
+    color: #00f7ff;
+    border-bottom: 2px solid #00f7ff;
+}
+
+/* SECTIONS */
+.section {
+    display: none;
+    padding: 80px 50px;
+    animation: slide 0.5s ease-in-out;
+}
+
+.active {
+    display: block;
+}
+
+@keyframes slide {
+    from { transform: translateX(40px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* HOME SPLIT */
+.home-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.left img {
+    width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00f7ff;
+}
+
+.right h1 {
+    font-size: 40px;
+    color: #00f7ff;
+    margin-bottom: 20px;
+}
+
+.right p {
+    font-size: 18px;
+    max-width: 400px;
+}
+
+/* SKILLS */
+.skill {
+    margin-bottom: 20px;
+}
+
+.bar {
+    width: 100%;
+    height: 10px;
+    background: #333;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+
+.progress {
+    height: 10px;
+    width: 0;
+    background: #00f7ff;
+    border-radius: 5px;
+    transition: 1s ease;
+}
+
+/* PROJECT CARD */
+.project-card {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: scale(1.05);
+}
+</style>
+<script>
+    function showSection(sectionId, element) {
+
+    let sections = document.querySelectorAll('.section');
+    let navItems = document.querySelectorAll('nav ul li');
+
+    sections.forEach(section => {
+        section.classList.remove('active');
+    });
+
+    navItems.forEach(item => {
+        item.classList.remove('active-nav');
+    });
+
+    document.getElementById(sectionId).classList.add('active');
+    element.classList.add('active-nav');
+}
+
+
+// TYPING EFFECT
+const text = "I'm Gaheena, a Computer Science student passionate about Web Development and Data Structures.";
+let index = 0;
+
+function typeEffect() {
+    if (index < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 40);
+    }
+}
+
+window.onload = typeEffect;
+
+
+// SKILL ANIMATION
+function animateSkills() {
+    let bars = document.querySelectorAll(".progress");
+
+    bars.forEach(bar => {
+        bar.style.width = bar.getAttribute("data-width");
+    });
+}
+</script>
